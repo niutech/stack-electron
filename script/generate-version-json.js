@@ -5,7 +5,7 @@ const semver = require('semver');
 const outputPath = process.argv[2];
 const currentVersion = process.argv[3];
 
-const parsed = semver.parse(currentVersion);
+const parsed = semver.parse(currentVersion) || semver.coerce(currentVersion);
 
 let prerelease = '';
 if (parsed.prerelease && parsed.prerelease.length > 0) {

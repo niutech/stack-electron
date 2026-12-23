@@ -10,6 +10,10 @@ import sys
 
 ELECTRON_DIR = os.path.abspath(os.path.join(__file__, '..', '..'))
 NODE_DIR = os.path.join(ELECTRON_DIR, '..', 'third_party', 'electron_node')
+if not os.path.exists(NODE_DIR):
+  alternative_node_dir = '/home/jules/src/third_party/electron_node'
+  if os.path.exists(alternative_node_dir):
+    NODE_DIR = alternative_node_dir
 
 def run_node_configure(target_cpu):
   configure = os.path.join(NODE_DIR, 'configure.py')
